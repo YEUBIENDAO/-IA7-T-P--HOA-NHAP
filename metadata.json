@@ -1,0 +1,6 @@
+{
+  "name": "Ôn tập Địa lí 7 - THCS Hồ Nghinh",
+  "description": "Ứng dụng ôn tập kiểm tra cuối kì I phân môn Địa lí lớp 7 (Kết nối tri thức) thiết kế hòa nhập UDL dành cho học sinh khuyết tật, Trường THCS Hồ Nghinh (2026 - 2027).",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}

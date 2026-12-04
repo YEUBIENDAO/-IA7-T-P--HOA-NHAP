@@ -1,0 +1,1983 @@
+<!doctype html>
+<html lang="vi">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Ôn tập Địa lí 7 - THCS Hồ Nghinh</title>
+    <meta
+      name="description"
+      content="Ứng dụng ôn tập kiểm tra cuối kì I phân môn Địa lí lớp 7 (Kết nối tri thức) thiết kế hòa nhập UDL dành cho học sinh khuyết tật, Trường THCS Hồ Nghinh (2026 - 2027)."
+    />
+    <meta property="og:title" content="Ôn tập Địa lí 7 - THCS Hồ Nghinh" />
+    <meta
+      property="og:description"
+      content="Ứng dụng ôn tập kiểm tra cuối kì I phân môn Địa lí lớp 7 (Kết nối tri thức) thiết kế hòa nhập UDL dành cho học sinh khuyết tật, Trường THCS Hồ Nghinh (2026 - 2027)."
+    />
+    <meta property="og:type" content="website" />
+    <meta name="twitter:card" content="summary_large_image" />
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Be+Vietnam+Pro:wght@400;500;600;700;800&family=Plus+Jakarta+Sans:wght@600;700;800&display=swap"
+      rel="stylesheet"
+    />
+    <script src="https://cdn.tailwindcss.com"></script>
+    <style>
+      :root {
+        --bg-canvas: #f4f7fa;
+        --bg-surface: #ffffff;
+        --bg-subtle: #eaf0f6;
+        --bg-hint: #fffbeb;
+        --bg-success: #ecfdf5;
+        --bg-retry: #fff7ed;
+        --text-primary: #0f172a;
+        --text-secondary: #334155;
+        --text-muted: #475569;
+        --border-subtle: #cbd5e1;
+        --border-strong: #94a3b8;
+        --accent-primary: #1d4ed8;
+        --accent-primary-hover: #1e40af;
+        --accent-primary-text: #ffffff;
+        --accent-success: #047857;
+        --accent-retry: #b45309;
+        --star-active: #eab308;
+        --star-inactive: #cbd5e1;
+        --focus-ring: #2563eb;
+        --base-font-size: 20px;
+        --question-font-size: 24px;
+        --option-font-size: 21px;
+        --btn-min-height: 64px;
+      }
+
+      html.high-contrast {
+        --bg-canvas: #090d16;
+        --bg-surface: #111827;
+        --bg-subtle: #1e293b;
+        --bg-hint: #1e2412;
+        --bg-success: #062c22;
+        --bg-retry: #2c1a05;
+        --text-primary: #ffffff;
+        --text-secondary: #f8fafc;
+        --text-muted: #e2e8f0;
+        --border-subtle: #94a3b8;
+        --border-strong: #fde047;
+        --accent-primary: #fde047;
+        --accent-primary-hover: #facc15;
+        --accent-primary-text: #090d16;
+        --accent-success: #34d399;
+        --accent-retry: #fbbf24;
+        --star-active: #fde047;
+        --star-inactive: #475569;
+        --focus-ring: #fde047;
+      }
+
+      html.ultra-large {
+        --base-font-size: 24px;
+        --question-font-size: 28px;
+        --option-font-size: 26px;
+        --btn-min-height: 76px;
+      }
+
+      * {
+        box-sizing: border-box;
+      }
+
+      body {
+        margin: 0;
+        font-family: 'Be Vietnam Pro', system-ui, -apple-system, sans-serif;
+        background-color: var(--bg-canvas);
+        color: var(--text-primary);
+        font-size: var(--base-font-size);
+        line-height: 1.55;
+        -webkit-font-smoothing: antialiased;
+        transition: background-color 180ms ease, color 180ms ease;
+      }
+
+      h1,
+      h2,
+      h3,
+      .font-display {
+        font-family: 'Plus Jakarta Sans', 'Be Vietnam Pro', system-ui, sans-serif;
+        text-wrap: balance;
+      }
+
+      .tabular-nums {
+        font-variant-numeric: tabular-nums;
+      }
+
+      .surface-card {
+        background-color: var(--bg-surface);
+        border: 2px solid var(--border-subtle);
+        box-shadow: 0 4px 20px rgba(15, 23, 42, 0.05);
+      }
+
+      html.high-contrast .surface-card {
+        border: 2px solid var(--border-strong);
+        box-shadow: none;
+      }
+
+      .question-heading {
+        font-size: var(--question-font-size);
+        line-height: 1.45;
+        font-weight: 700;
+        color: var(--text-primary);
+      }
+
+      .udl-btn {
+        min-height: var(--btn-min-height);
+        font-size: var(--option-font-size);
+        line-height: 1.35;
+        transition: transform 140ms cubic-bezier(0.16, 1, 0.3, 1),
+          background-color 140ms ease, border-color 140ms ease;
+      }
+
+      .udl-btn:active:not(:disabled) {
+        transform: scale(0.985);
+      }
+
+      .udl-primary-btn {
+        background-color: var(--accent-primary);
+        color: var(--accent-primary-text);
+        border: 2px solid transparent;
+      }
+
+      .udl-primary-btn:hover:not(:disabled) {
+        background-color: var(--accent-primary-hover);
+      }
+
+      .udl-option-btn {
+        background-color: var(--bg-surface);
+        color: var(--text-primary);
+        border: 2px solid var(--border-subtle);
+      }
+
+      .udl-option-btn:hover:not(:disabled) {
+        background-color: var(--bg-subtle);
+        border-color: var(--accent-primary);
+      }
+
+      .udl-option-selected {
+        background-color: var(--bg-subtle);
+        border: 3px solid var(--accent-primary);
+      }
+
+      .udl-option-correct {
+        background-color: var(--bg-success);
+        border: 3px solid var(--accent-success);
+        color: var(--text-primary);
+      }
+
+      .udl-option-wrong {
+        background-color: var(--bg-retry);
+        border: 3px solid var(--accent-retry);
+        color: var(--text-primary);
+      }
+
+      .udl-toolbar-btn {
+        background-color: var(--bg-surface);
+        color: var(--text-primary);
+        border: 2px solid var(--border-subtle);
+        min-height: 44px;
+        transition: background-color 140ms ease, border-color 140ms ease;
+      }
+
+      .udl-toolbar-btn:hover {
+        background-color: var(--bg-subtle);
+        border-color: var(--accent-primary);
+      }
+
+      .udl-toolbar-btn[aria-pressed='true'] {
+        background-color: var(--accent-primary);
+        color: var(--accent-primary-text);
+        border-color: var(--accent-primary);
+      }
+
+      .key-badge {
+        display: inline-flex;
+        align-items: center;
+        justify-content: center;
+        min-width: 38px;
+        height: 38px;
+        padding: 0 8px;
+        border-radius: 8px;
+        font-weight: 800;
+        font-size: 18px;
+        background-color: var(--bg-subtle);
+        color: var(--text-primary);
+        border: 2px solid var(--border-subtle);
+        flex-shrink: 0;
+      }
+
+      html.high-contrast .key-badge {
+        border-color: var(--border-strong);
+      }
+
+      button:focus-visible,
+      input:focus-visible,
+      a:focus-visible {
+        outline: 4px solid var(--focus-ring);
+        outline-offset: 2px;
+      }
+
+      .feedback-box-success {
+        background-color: var(--bg-success);
+        border: 2px solid var(--accent-success);
+      }
+
+      .feedback-box-retry {
+        background-color: var(--bg-retry);
+        border: 2px solid var(--accent-retry);
+      }
+
+      .hint-box {
+        background-color: var(--bg-hint);
+        border: 2px solid var(--accent-retry);
+      }
+
+      .data-table {
+        width: 100%;
+        border-collapse: collapse;
+      }
+
+      .data-table th,
+      .data-table td {
+        border: 2px solid var(--border-subtle);
+        padding: 12px 16px;
+        text-align: left;
+      }
+
+      .data-table th {
+        background-color: var(--bg-subtle);
+        font-weight: 700;
+      }
+
+      @media (prefers-reduced-motion: reduce) {
+        *,
+        *::before,
+        *::after {
+          transition-duration: 0.01ms !important;
+          animation-duration: 0.01ms !important;
+        }
+      }
+    </style>
+  </head>
+  <body class="min-h-screen flex flex-col">
+    <!-- Thanh tiêu đề & trợ năng UDL -->
+    <header
+      class="sticky top-0 z-30 border-b-2"
+      style="background-color: var(--bg-surface); border-color: var(--border-subtle);"
+    >
+      <div class="max-w-5xl mx-auto px-4 py-3 flex flex-wrap items-center justify-between gap-3">
+        <div class="flex items-center gap-3">
+          <svg
+            width="36"
+            height="36"
+            viewBox="0 0 36 36"
+            fill="none"
+            aria-hidden="true"
+            class="shrink-0"
+          >
+            <circle cx="18" cy="18" r="16" stroke="currentColor" stroke-width="2.5" opacity="0.9" />
+            <ellipse cx="18" cy="18" rx="8" ry="16" stroke="currentColor" stroke-width="2" />
+            <line x1="2" y1="18" x2="34" y2="18" stroke="currentColor" stroke-width="2" />
+            <line x1="5" y1="10" x2="31" y2="10" stroke="currentColor" stroke-width="1.5" />
+            <line x1="5" y1="26" x2="31" y2="26" stroke="currentColor" stroke-width="1.5" />
+          </svg>
+          <span class="font-display font-bold text-lg sm:text-xl whitespace-nowrap">
+            Địa lí 7 · THCS Hồ Nghinh
+          </span>
+        </div>
+
+        <div class="flex flex-wrap items-center gap-2">
+          <button
+            id="btn-speak"
+            type="button"
+            class="udl-toolbar-btn rounded-xl px-3.5 py-2 text-base font-bold flex items-center gap-2 whitespace-nowrap cursor-pointer"
+            aria-pressed="false"
+            title="Đọc câu hỏi bằng giọng tiếng Việt (Phím R)"
+          >
+            <span aria-hidden="true">🔊</span>
+            <span id="btn-speak-label">Đọc câu hỏi</span>
+          </button>
+
+          <button
+            id="btn-font-size"
+            type="button"
+            class="udl-toolbar-btn rounded-xl px-3.5 py-2 text-base font-bold whitespace-nowrap cursor-pointer"
+            aria-pressed="false"
+          >
+            Chữ siêu lớn (28px)
+          </button>
+
+          <button
+            id="btn-contrast"
+            type="button"
+            class="udl-toolbar-btn rounded-xl px-3.5 py-2 text-base font-bold whitespace-nowrap cursor-pointer"
+            aria-pressed="false"
+          >
+            Dịu mắt / Tương phản cao
+          </button>
+
+          <button
+            id="btn-sound"
+            type="button"
+            class="udl-toolbar-btn rounded-xl px-3.5 py-2 text-base font-bold whitespace-nowrap cursor-pointer"
+            aria-pressed="true"
+            title="Bật hoặc tắt âm thanh phản hồi"
+          >
+            Âm thanh: Bật
+          </button>
+        </div>
+      </div>
+    </header>
+
+    <!-- Nội dung chính -->
+    <main id="app-root" class="flex-1 max-w-5xl w-full mx-auto px-4 py-6 sm:py-8">
+      <!-- Render bằng Vanilla JS -->
+    </main>
+
+    <!-- Chân trang ngắn gọn -->
+    <footer
+      class="border-t-2 py-4 px-4 text-center text-base"
+      style="border-color: var(--border-subtle); color: var(--text-muted);"
+    >
+      Trường THCS Hồ Nghinh · Ôn tập cuối kì I Địa lí lớp 7 (Bộ sách Kết nối tri thức với cuộc sống · Năm học 2026 - 2027)
+    </footer>
+
+    <script>
+      (function () {
+        'use strict';
+
+        // ============================================================
+        // 1. WEB AUDIO API (Khởi tạo sau cú nhấp chuột đầu tiên)
+        // ============================================================
+        let audioCtx = null;
+        let soundEnabled = true;
+
+        function ensureAudioContext() {
+          if (!audioCtx) {
+            const AudioContextClass = window.AudioContext || window.webkitAudioContext;
+            if (AudioContextClass) {
+              audioCtx = new AudioContextClass();
+            }
+          }
+          if (audioCtx && audioCtx.state === 'suspended') {
+            audioCtx.resume().catch(function () {});
+          }
+        }
+
+        function playSuccessChime() {
+          if (!soundEnabled) return;
+          ensureAudioContext();
+          if (!audioCtx) return;
+          try {
+            const now = audioCtx.currentTime;
+            const notes = [523.25, 659.25, 783.99]; // C5 - E5 - G5 dịu nhẹ
+            notes.forEach(function (freq, idx) {
+              const osc = audioCtx.createOscillator();
+              const gain = audioCtx.createGain();
+              osc.type = 'sine';
+              osc.frequency.setValueAtTime(freq, now + idx * 0.09);
+
+              gain.gain.setValueAtTime(0.001, now + idx * 0.09);
+              gain.gain.exponentialRampToValueAtTime(0.14, now + idx * 0.09 + 0.02);
+              gain.gain.exponentialRampToValueAtTime(0.001, now + idx * 0.09 + 0.34);
+
+              osc.connect(gain);
+              gain.connect(audioCtx.destination);
+              osc.start(now + idx * 0.09);
+              osc.stop(now + idx * 0.09 + 0.36);
+            });
+          } catch (e) {}
+        }
+
+        function playRetryTone() {
+          if (!soundEnabled) return;
+          ensureAudioContext();
+          if (!audioCtx) return;
+          try {
+            const now = audioCtx.currentTime;
+            const osc = audioCtx.createOscillator();
+            const gain = audioCtx.createGain();
+            osc.type = 'triangle';
+            osc.frequency.setValueAtTime(250, now);
+            osc.frequency.linearRampToValueAtTime(205, now + 0.22);
+
+            gain.gain.setValueAtTime(0.001, now);
+            gain.gain.exponentialRampToValueAtTime(0.11, now + 0.02);
+            gain.gain.exponentialRampToValueAtTime(0.001, now + 0.26);
+
+            osc.connect(gain);
+            gain.connect(audioCtx.destination);
+            osc.start(now);
+            osc.stop(now + 0.28);
+          } catch (e) {}
+        }
+
+        function playCelebrationFanfare() {
+          if (!soundEnabled) return;
+          ensureAudioContext();
+          if (!audioCtx) return;
+          try {
+            const now = audioCtx.currentTime;
+            const notes = [523.25, 659.25, 783.99, 1046.5]; // C5 - E5 - G5 - C6
+            notes.forEach(function (freq, idx) {
+              const osc = audioCtx.createOscillator();
+              const gain = audioCtx.createGain();
+              osc.type = 'sine';
+              osc.frequency.setValueAtTime(freq, now + idx * 0.11);
+
+              gain.gain.setValueAtTime(0.001, now + idx * 0.11);
+              gain.gain.exponentialRampToValueAtTime(0.15, now + idx * 0.11 + 0.03);
+              gain.gain.exponentialRampToValueAtTime(0.001, now + idx * 0.11 + 0.45);
+
+              osc.connect(gain);
+              gain.connect(audioCtx.destination);
+              osc.start(now + idx * 0.11);
+              osc.stop(now + idx * 0.11 + 0.48);
+            });
+          } catch (e) {}
+        }
+
+        // ============================================================
+        // 2. TEXT-TO-SPEECH TIẾNG VIỆT (window.speechSynthesis)
+        // ============================================================
+        let isSpeaking = false;
+
+        function getVietnameseVoice() {
+          if (!('speechSynthesis' in window)) return null;
+          const voices = window.speechSynthesis.getVoices() || [];
+          const exactVi = voices.find(function (v) {
+            return v.lang && v.lang.toLowerCase().replace('_', '-') === 'vi-vn';
+          });
+          if (exactVi) return exactVi;
+          const anyVi = voices.find(function (v) {
+            return v.lang && v.lang.toLowerCase().startsWith('vi');
+          });
+          return anyVi || null;
+        }
+
+        function updateSpeakButtonUI(speaking) {
+          isSpeaking = speaking;
+          const btn = document.getElementById('btn-speak');
+          const label = document.getElementById('btn-speak-label');
+          if (!btn || !label) return;
+          btn.setAttribute('aria-pressed', speaking ? 'true' : 'false');
+          label.textContent = speaking ? 'Dừng đọc' : 'Đọc câu hỏi';
+        }
+
+        function stopSpeech() {
+          if ('speechSynthesis' in window) {
+            try {
+              window.speechSynthesis.cancel();
+            } catch (e) {}
+          }
+          updateSpeakButtonUI(false);
+        }
+
+        function speakText(text) {
+          ensureAudioContext();
+          if (!('speechSynthesis' in window)) {
+            return;
+          }
+          if (isSpeaking) {
+            stopSpeech();
+            return;
+          }
+          try {
+            window.speechSynthesis.cancel();
+            const utterance = new SpeechSynthesisUtterance(text);
+            utterance.lang = 'vi-VN';
+            const viVoice = getVietnameseVoice();
+            if (viVoice) {
+              utterance.voice = viVoice;
+            }
+            utterance.rate = 0.92;
+            utterance.pitch = 1.0;
+
+            utterance.onstart = function () {
+              updateSpeakButtonUI(true);
+            };
+            utterance.onend = function () {
+              updateSpeakButtonUI(false);
+            };
+            utterance.onerror = function () {
+              updateSpeakButtonUI(false);
+            };
+
+            updateSpeakButtonUI(true);
+            window.speechSynthesis.speak(utterance);
+          } catch (e) {
+            updateSpeakButtonUI(false);
+          }
+        }
+
+        if ('speechSynthesis' in window && window.speechSynthesis.onvoiceschanged !== undefined) {
+          window.speechSynthesis.onvoiceschanged = function () {
+            getVietnameseVoice();
+          };
+        }
+
+        // ============================================================
+        // 3. MINH HỌA SVG NỘI TUYẾN (Độc lập hoàn toàn, không dùng ảnh ngoài)
+        // ============================================================
+        function getIllustrationSVG(key) {
+          switch (key) {
+            case 'europe_aging':
+              return `
+                <svg viewBox="0 0 360 170" class="w-full max-w-md h-auto mx-auto" role="img" aria-label="Minh họa bản đồ lược giản châu Âu và tỉ lệ người cao tuổi">
+                  <rect x="4" y="4" width="352" height="162" rx="14" fill="var(--bg-subtle)" stroke="var(--border-subtle)" stroke-width="2"/>
+                  <!-- Lược giản châu Âu -->
+                  <path d="M45 125 L38 95 L55 75 L48 52 L75 35 L105 30 L125 45 L145 38 L158 60 L142 82 L152 105 L130 120 L110 108 L95 125 L75 118 Z"
+                        fill="#3b82f6" fill-opacity="0.22" stroke="#2563eb" stroke-width="3" stroke-linejoin="round"/>
+                  <text x="95" y="146" text-anchor="middle" fill="var(--text-primary)" font-size="14" font-weight="700">Châu Âu</text>
+                  <!-- Biểu đồ nhóm tuổi -->
+                  <rect x="195" y="92" width="36" height="36" rx="4" fill="#60a5fa"/>
+                  <text x="213" y="146" text-anchor="middle" fill="var(--text-secondary)" font-size="13" font-weight="600">Trẻ em</text>
+                  <rect x="248" y="62" width="36" height="66" rx="4" fill="#2563eb"/>
+                  <text x="266" y="146" text-anchor="middle" fill="var(--text-secondary)" font-size="13" font-weight="600">Lao động</text>
+                  <rect x="301" y="42" width="36" height="86" rx="4" fill="#d97706"/>
+                  <text x="319" y="34" text-anchor="middle" fill="#b45309" font-size="13" font-weight="800">Tăng cao</text>
+                  <text x="319" y="146" text-anchor="middle" fill="var(--text-primary)" font-size="13" font-weight="700">65+ tuổi</text>
+                </svg>
+              `;
+            case 'europe_urban':
+              return `
+                <svg viewBox="0 0 360 170" class="w-full max-w-md h-auto mx-auto" role="img" aria-label="Minh họa đô thị hóa cao ở châu Âu với khoảng 75 phần trăm dân thành thị">
+                  <rect x="4" y="4" width="352" height="162" rx="14" fill="var(--bg-subtle)" stroke="var(--border-subtle)" stroke-width="2"/>
+                  <!-- Đô thị -->
+                  <rect x="36" y="65" width="34" height="68" rx="3" fill="#2563eb" />
+                  <rect x="76" y="40" width="40" height="93" rx="3" fill="#1d4ed8" />
+                  <rect x="122" y="55" width="32" height="78" rx="3" fill="#3b82f6" />
+                  <rect x="44" y="76" width="8" height="10" fill="#ffffff" />
+                  <rect x="56" y="76" width="8" height="10" fill="#ffffff" />
+                  <rect x="44" y="96" width="8" height="10" fill="#ffffff" />
+                  <rect x="56" y="96" width="8" height="10" fill="#ffffff" />
+                  <rect x="85" y="52" width="9" height="11" fill="#ffffff" />
+                  <rect x="100" y="52" width="9" height="11" fill="#ffffff" />
+                  <rect x="85" y="72" width="9" height="11" fill="#ffffff" />
+                  <rect x="100" y="72" width="9" height="11" fill="#ffffff" />
+                  <rect x="85" y="92" width="9" height="11" fill="#ffffff" />
+                  <rect x="100" y="92" width="9" height="11" fill="#ffffff" />
+                  <line x1="24" y1="133" x2="168" y2="133" stroke="var(--text-primary)" stroke-width="3"/>
+                  <!-- Thanh phần trăm -->
+                  <text x="262" y="55" text-anchor="middle" fill="var(--text-primary)" font-size="15" font-weight="700">Dân số thành thị</text>
+                  <rect x="192" y="72" width="140" height="28" rx="8" fill="#cbd5e1"/>
+                  <rect x="192" y="72" width="105" height="28" rx="8" fill="#059669"/>
+                  <text x="262" y="126" text-anchor="middle" fill="#047857" font-size="22" font-weight="800">~ 75%</text>
+                </svg>
+              `;
+            case 'asia_area':
+              return `
+                <svg viewBox="0 0 360 170" class="w-full max-w-md h-auto mx-auto" role="img" aria-label="Minh họa bản đồ lược giản châu Á rộng lớn nhất thế giới">
+                  <rect x="4" y="4" width="352" height="162" rx="14" fill="var(--bg-subtle)" stroke="var(--border-subtle)" stroke-width="2"/>
+                  <!-- Hình khối châu Á lớn -->
+                  <path d="M55 45 L125 25 L205 32 L245 55 L220 88 L200 112 L165 135 L135 120 L110 132 L78 115 L52 88 Z"
+                        fill="#10b981" fill-opacity="0.28" stroke="#047857" stroke-width="3" stroke-linejoin="round"/>
+                  <text x="142" y="84" text-anchor="middle" fill="var(--text-primary)" font-size="18" font-weight="800">CHÂU Á</text>
+                  <text x="142" y="106" text-anchor="middle" fill="var(--text-secondary)" font-size="13" font-weight="700">44,4 triệu km²</text>
+                  <!-- So sánh châu lục nhỏ hơn -->
+                  <circle cx="295" cy="65" r="24" fill="#94a3b8" fill-opacity="0.35" stroke="#64748b" stroke-width="2"/>
+                  <text x="295" y="106" text-anchor="middle" fill="var(--text-secondary)" font-size="13" font-weight="600">Châu lục khác</text>
+                  <text x="295" y="138" text-anchor="middle" fill="#047857" font-size="15" font-weight="800">Số 1 thế giới</text>
+                </svg>
+              `;
+            case 'asia_terrain':
+              return `
+                <svg viewBox="0 0 360 170" class="w-full max-w-md h-auto mx-auto" role="img" aria-label="Minh họa địa hình châu Á gồm núi cao, sơn nguyên và đồng bằng">
+                  <rect x="4" y="4" width="352" height="162" rx="14" fill="var(--bg-subtle)" stroke="var(--border-subtle)" stroke-width="2"/>
+                  <!-- Mặt cắt núi cao và sơn nguyên -->
+                  <polygon points="30,132 85,42 138,132" fill="#b45309" fill-opacity="0.85"/>
+                  <polygon points="85,42 70,66 100,66" fill="#ffffff" opacity="0.9"/>
+                  <polygon points="105,132 162,32 220,132" fill="#92400e" fill-opacity="0.9"/>
+                  <polygon points="162,32 145,60 179,60" fill="#ffffff" opacity="0.9"/>
+                  <!-- Sơn nguyên -->
+                  <polygon points="205,132 225,75 295,75 312,132" fill="#d97706" fill-opacity="0.85"/>
+                  <!-- Đồng bằng nhỏ -->
+                  <rect x="295" y="114" width="45" height="18" fill="#10b981"/>
+                  <text x="125" y="152" text-anchor="middle" fill="var(--text-primary)" font-size="14" font-weight="700">Núi cao</text>
+                  <text x="260" y="152" text-anchor="middle" fill="var(--text-primary)" font-size="14" font-weight="700">Sơn nguyên</text>
+                </svg>
+              `;
+            case 'asia_climate':
+              return `
+                <svg viewBox="0 0 360 170" class="w-full max-w-md h-auto mx-auto" role="img" aria-label="Minh họa các đới khí hậu đa dạng ở châu Á">
+                  <rect x="4" y="4" width="352" height="162" rx="14" fill="var(--bg-subtle)" stroke="var(--border-subtle)" stroke-width="2"/>
+                  <!-- Các dải đới khí hậu -->
+                  <rect x="28" y="24" width="304" height="28" rx="6" fill="#93c5fd"/>
+                  <text x="180" y="43" text-anchor="middle" fill="#0f172a" font-size="14" font-weight="700">Đới cực và cận cực (Lạnh giá)</text>
+
+                  <rect x="28" y="58" width="304" height="28" rx="6" fill="#34d399"/>
+                  <text x="180" y="77" text-anchor="middle" fill="#0f172a" font-size="14" font-weight="700">Đới ôn hòa (Ôn đới)</text>
+
+                  <rect x="28" y="92" width="304" height="28" rx="6" fill="#fcd34d"/>
+                  <text x="180" y="111" text-anchor="middle" fill="#0f172a" font-size="14" font-weight="700">Đới cận nhiệt và nhiệt đới</text>
+
+                  <rect x="28" y="126" width="304" height="28" rx="6" fill="#fb923c"/>
+                  <text x="180" y="145" text-anchor="middle" fill="#0f172a" font-size="14" font-weight="700">Đới xích đạo (Nóng ẩm quanh năm)</text>
+                </svg>
+              `;
+            case 'asia_religions':
+              return `
+                <svg viewBox="0 0 360 170" class="w-full max-w-md h-auto mx-auto" role="img" aria-label="Minh họa 4 tôn giáo lớn ra đời ở châu Á">
+                  <rect x="4" y="4" width="352" height="162" rx="14" fill="var(--bg-subtle)" stroke="var(--border-subtle)" stroke-width="2"/>
+                  <g transform="translate(22, 32)">
+                    <rect x="0" y="0" width="72" height="106" rx="10" fill="var(--bg-surface)" stroke="var(--border-subtle)" stroke-width="2"/>
+                    <circle cx="36" cy="40" r="18" fill="none" stroke="#d97706" stroke-width="3"/>
+                    <circle cx="36" cy="40" r="5" fill="#d97706"/>
+                    <line x1="36" y1="22" x2="36" y2="58" stroke="#d97706" stroke-width="2"/>
+                    <line x1="18" y1="40" x2="54" y2="40" stroke="#d97706" stroke-width="2"/>
+                    <text x="36" y="84" text-anchor="middle" fill="var(--text-primary)" font-size="13" font-weight="700">Phật giáo</text>
+                  </g>
+                  <g transform="translate(104, 32)">
+                    <rect x="0" y="0" width="72" height="106" rx="10" fill="var(--bg-surface)" stroke="var(--border-subtle)" stroke-width="2"/>
+                    <circle cx="36" cy="40" r="18" fill="#fef3c7" stroke="#b45309" stroke-width="2.5"/>
+                    <text x="36" y="47" text-anchor="middle" fill="#b45309" font-size="20" font-weight="800">ॐ</text>
+                    <text x="36" y="78" text-anchor="middle" fill="var(--text-primary)" font-size="12" font-weight="700">Ấn Độ</text>
+                    <text x="36" y="94" text-anchor="middle" fill="var(--text-primary)" font-size="12" font-weight="700">giáo</text>
+                  </g>
+                  <g transform="translate(186, 32)">
+                    <rect x="0" y="0" width="72" height="106" rx="10" fill="var(--bg-surface)" stroke="var(--border-subtle)" stroke-width="2"/>
+                    <line x1="36" y1="22" x2="36" y2="58" stroke="#2563eb" stroke-width="4.5" stroke-linecap="round"/>
+                    <line x1="23" y1="34" x2="49" y2="34" stroke="#2563eb" stroke-width="4.5" stroke-linecap="round"/>
+                    <text x="36" y="84" text-anchor="middle" fill="var(--text-primary)" font-size="13" font-weight="700">Ki-tô giáo</text>
+                  </g>
+                  <g transform="translate(268, 32)">
+                    <rect x="0" y="0" width="72" height="106" rx="10" fill="var(--bg-surface)" stroke="var(--border-subtle)" stroke-width="2"/>
+                    <path d="M40 24 A16 16 0 1 0 40 56 A12 12 0 1 1 40 24 Z" fill="#059669"/>
+                    <circle cx="46" cy="40" r="4" fill="#059669"/>
+                    <text x="36" y="84" text-anchor="middle" fill="var(--text-primary)" font-size="13" font-weight="700">Hồi giáo</text>
+                  </g>
+                </svg>
+              `;
+            case 'europe_table_chart':
+              return `
+                <svg viewBox="0 0 360 155" class="w-full max-w-md h-auto mx-auto" role="img" aria-label="Biểu đồ cột tỉ lệ dân thành thị và nhóm tuổi từ 65 trở lên ở châu Âu">
+                  <rect x="4" y="4" width="352" height="147" rx="14" fill="var(--bg-subtle)" stroke="var(--border-subtle)" stroke-width="2"/>
+                  <!-- Cặp cột 1: Thành thị -->
+                  <text x="95" y="28" text-anchor="middle" fill="var(--text-primary)" font-size="13" font-weight="700">Dân thành thị</text>
+                  <rect x="52" y="54" width="34" height="68" rx="4" fill="#60a5fa"/>
+                  <text x="69" y="48" text-anchor="middle" fill="var(--text-primary)" font-size="13" font-weight="700">71%</text>
+                  <rect x="102" y="46" width="34" height="76" rx="4" fill="#1d4ed8"/>
+                  <text x="119" y="40" text-anchor="middle" fill="var(--text-primary)" font-size="13" font-weight="800">75%</text>
+                  <text x="69" y="138" text-anchor="middle" fill="var(--text-secondary)" font-size="12" font-weight="600">2000</text>
+                  <text x="119" y="138" text-anchor="middle" fill="var(--text-secondary)" font-size="12" font-weight="600">2020</text>
+
+                  <!-- Đường chia -->
+                  <line x1="180" y1="20" x2="180" y2="135" stroke="var(--border-subtle)" stroke-width="2" stroke-dasharray="4 4"/>
+
+                  <!-- Cặp cột 2: 65+ tuổi -->
+                  <text x="265" y="28" text-anchor="middle" fill="var(--text-primary)" font-size="13" font-weight="700">Từ 65 tuổi trở lên</text>
+                  <rect x="222" y="92" width="34" height="30" rx="4" fill="#fbbf24"/>
+                  <text x="239" y="86" text-anchor="middle" fill="var(--text-primary)" font-size="13" font-weight="700">15%</text>
+                  <rect x="272" y="80" width="34" height="42" rx="4" fill="#d97706"/>
+                  <text x="289" y="74" text-anchor="middle" fill="var(--text-primary)" font-size="13" font-weight="800">19%</text>
+                  <text x="239" y="138" text-anchor="middle" fill="var(--text-secondary)" font-size="12" font-weight="600">2000</text>
+                  <text x="289" y="138" text-anchor="middle" fill="var(--text-secondary)" font-size="12" font-weight="600">2020</text>
+                </svg>
+              `;
+            case 'calc_density':
+              return `
+                <svg viewBox="0 0 360 140" class="w-full max-w-md h-auto mx-auto" role="img" aria-label="Sơ đồ minh họa công thức tính mật độ dân số">
+                  <rect x="4" y="4" width="352" height="132" rx="14" fill="var(--bg-subtle)" stroke="var(--border-subtle)" stroke-width="2"/>
+                  <rect x="22" y="34" width="112" height="72" rx="10" fill="var(--bg-surface)" stroke="#2563eb" stroke-width="2.5"/>
+                  <text x="78" y="64" text-anchor="middle" fill="var(--text-secondary)" font-size="13" font-weight="700">Số dân</text>
+                  <text x="78" y="90" text-anchor="middle" fill="#1d4ed8" font-size="19" font-weight="800">100 triệu</text>
+
+                  <text x="155" y="78" text-anchor="middle" fill="var(--text-primary)" font-size="28" font-weight="800">:</text>
+
+                  <rect x="176" y="34" width="102" height="72" rx="10" fill="var(--bg-surface)" stroke="#059669" stroke-width="2.5"/>
+                  <text x="227" y="64" text-anchor="middle" fill="var(--text-secondary)" font-size="13" font-weight="700">Diện tích</text>
+                  <text x="227" y="90" text-anchor="middle" fill="#047857" font-size="19" font-weight="800">2 triệu km²</text>
+
+                  <text x="295" y="78" text-anchor="middle" fill="var(--text-primary)" font-size="26" font-weight="800">=</text>
+                  <circle cx="328" cy="70" r="20" fill="#fde047" stroke="#b45309" stroke-width="2.5"/>
+                  <text x="328" y="77" text-anchor="middle" fill="#0f172a" font-size="22" font-weight="800">?</text>
+                </svg>
+              `;
+            case 'calc_growth':
+              return `
+                <svg viewBox="0 0 360 140" class="w-full max-w-md h-auto mx-auto" role="img" aria-label="Biểu đồ minh họa mức tăng dân số từ 3,7 lên 4,6 tỉ người">
+                  <rect x="4" y="4" width="352" height="132" rx="14" fill="var(--bg-subtle)" stroke="var(--border-subtle)" stroke-width="2"/>
+                  <rect x="52" y="54" width="60" height="58" rx="6" fill="#60a5fa"/>
+                  <text x="82" y="46" text-anchor="middle" fill="var(--text-primary)" font-size="16" font-weight="800">3,7 tỉ</text>
+                  <text x="82" y="128" text-anchor="middle" fill="var(--text-secondary)" font-size="13" font-weight="700">Năm 2000</text>
+
+                  <path d="M132 76 L174 76 L166 68 M174 76 L166 84" fill="none" stroke="var(--text-primary)" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/>
+                  <text x="153" y="60" text-anchor="middle" fill="#b45309" font-size="14" font-weight="800">+ ?</text>
+
+                  <rect x="192" y="34" width="60" height="78" rx="6" fill="#059669"/>
+                  <text x="222" y="26" text-anchor="middle" fill="var(--text-primary)" font-size="16" font-weight="800">4,6 tỉ</text>
+                  <text x="222" y="128" text-anchor="middle" fill="var(--text-secondary)" font-size="13" font-weight="700">Năm 2020</text>
+
+                  <rect x="272" y="44" width="68" height="58" rx="10" fill="var(--bg-surface)" stroke="#b45309" stroke-width="2"/>
+                  <text x="306" y="68" text-anchor="middle" fill="var(--text-secondary)" font-size="13" font-weight="700">Hiệu số</text>
+                  <text x="306" y="90" text-anchor="middle" fill="#b45309" font-size="15" font-weight="800">4,6 - 3,7</text>
+                </svg>
+              `;
+            case 'matching_pairs':
+              return `
+                <svg viewBox="0 0 360 110" class="w-full max-w-md h-auto mx-auto" role="img" aria-label="Minh họa trò chơi nối thẻ kiến thức hai cột">
+                  <rect x="4" y="4" width="352" height="102" rx="14" fill="var(--bg-subtle)" stroke="var(--border-subtle)" stroke-width="2"/>
+                  <rect x="26" y="28" width="110" height="54" rx="10" fill="var(--bg-surface)" stroke="#2563eb" stroke-width="2.5"/>
+                  <text x="81" y="60" text-anchor="middle" fill="var(--text-primary)" font-size="15" font-weight="700">Cột Trái (1-4)</text>
+
+                  <line x1="144" y1="55" x2="216" y2="55" stroke="#059669" stroke-width="4" stroke-dasharray="6 4"/>
+                  <circle cx="180" cy="55" r="14" fill="#059669"/>
+                  <path d="M174 55 L178 59 L187 50" fill="none" stroke="#ffffff" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"/>
+
+                  <rect x="224" y="28" width="110" height="54" rx="10" fill="var(--bg-surface)" stroke="#059669" stroke-width="2.5"/>
+                  <text x="279" y="60" text-anchor="middle" fill="var(--text-primary)" font-size="15" font-weight="700">Cột Phải (A-D)</text>
+                </svg>
+              `;
+            default:
+              return '';
+          }
+        }
+
+        // ============================================================
+        // 4. NGÂN HÀNG 13 CÂU HỎI ÔN TẬP (GIẢM TẢI 50% CHO HSKT)
+        // ============================================================
+        const QUESTIONS = [
+          // PHẦN 1: TRẮC NGHIỆM CHỌN ĐÁP ÁN ĐÚNG (6 CÂU)
+          {
+            id: 1,
+            part: 'Phần 1 · Trắc nghiệm chọn đáp án đúng',
+            lesson: 'Bài 2 - Châu Âu',
+            type: 'mcq',
+            svg: 'europe_aging',
+            question: 'Đặc điểm cơ cấu dân cư nổi bật nhất của châu Âu hiện nay là gì?',
+            options: ['Cơ cấu dân số già', 'Cơ cấu dân số trẻ'],
+            correctIndex: 0,
+            hint: 'Gợi ý: Tỉ lệ người cao tuổi (từ 65 tuổi trở lên) ở châu Âu rất cao và đang tăng lên.',
+            successNote: 'Chính xác! Châu Âu hiện nay có cơ cấu dân số già.'
+          },
+          {
+            id: 2,
+            part: 'Phần 1 · Trắc nghiệm chọn đáp án đúng',
+            lesson: 'Bài 2 - Châu Âu',
+            type: 'mcq',
+            svg: 'europe_urban',
+            question: 'Mức độ đô thị hóa ở châu Âu có đặc điểm gì?',
+            options: ['Mức độ đô thị hóa cao', 'Mức độ đô thị hóa thấp'],
+            correctIndex: 0,
+            hint: 'Gợi ý: Khoảng 75% dân số châu Âu sống ở thành thị — đây là mức rất cao.',
+            successNote: 'Đúng rồi! Châu Âu có mức độ đô thị hóa cao (khoảng 75%).'
+          },
+          {
+            id: 3,
+            part: 'Phần 1 · Trắc nghiệm chọn đáp án đúng',
+            lesson: 'Bài 5 - Châu Á',
+            type: 'mcq',
+            svg: 'asia_area',
+            question: 'Xét về diện tích, châu Á đứng thứ mấy trên thế giới?',
+            options: ['Lớn nhất thế giới', 'Nhỏ nhất thế giới'],
+            correctIndex: 0,
+            hint: 'Gợi ý: Châu Á rộng khoảng 44,4 triệu km², rộng hơn tất cả các châu lục khác.',
+            successNote: 'Tuyệt vời! Châu Á là châu lục có diện tích lớn nhất thế giới.'
+          },
+          {
+            id: 4,
+            part: 'Phần 1 · Trắc nghiệm chọn đáp án đúng',
+            lesson: 'Bài 5 - Châu Á',
+            type: 'mcq',
+            svg: 'asia_terrain',
+            question: 'Địa hình châu Á có đặc điểm nổi bật nào?',
+            options: [
+              'Núi và sơn nguyên chiếm phần lớn diện tích',
+              'Toàn bộ là đồng bằng thấp'
+            ],
+            correctIndex: 0,
+            hint: 'Gợi ý: Châu Á có nhiều dãy núi cao đồ sộ (Hi-ma-lay-a) và các sơn nguyên rộng lớn.',
+            successNote: 'Chính xác! Núi và sơn nguyên chiếm phần lớn diện tích châu Á.'
+          },
+          {
+            id: 5,
+            part: 'Phần 1 · Trắc nghiệm chọn đáp án đúng',
+            lesson: 'Bài 5 - Châu Á',
+            type: 'mcq',
+            svg: 'asia_climate',
+            question: 'Khí hậu châu Á có đặc điểm gì?',
+            options: [
+              'Phân hóa đa dạng thành nhiều đới và nhiều kiểu',
+              'Chỉ có một kiểu khí hậu nóng quanh năm'
+            ],
+            correctIndex: 0,
+            hint: 'Gợi ý: Châu Á trải dài từ vùng cực lạnh đến vùng xích đạo nóng nên có nhiều đới khí hậu.',
+            successNote: 'Rất tốt! Khí hậu châu Á phân hóa đa dạng thành nhiều đới và nhiều kiểu.'
+          },
+          {
+            id: 6,
+            part: 'Phần 1 · Trắc nghiệm chọn đáp án đúng',
+            lesson: 'Bài 6 - Châu Á',
+            type: 'mcq',
+            svg: 'asia_religions',
+            question: 'Châu Á là nơi ra đời của nhiều tôn giáo lớn nào?',
+            options: [
+              'Phật giáo, Ấn Độ giáo, Ki-tô giáo, Hồi giáo',
+              'Chỉ có duy nhất một tôn giáo'
+            ],
+            correctIndex: 0,
+            hint: 'Gợi ý: Châu Á là cái nôi của cả 4 tôn giáo lớn trên thế giới.',
+            successNote: 'Chính xác! Đó là Phật giáo, Ấn Độ giáo, Ki-tô giáo và Hồi giáo.'
+          },
+
+          // PHẦN 2: TRẮC NGHIỆM ĐÚNG / SAI (4 Ý a, b, c, d KÈM BẢNG SỐ LIỆU)
+          {
+            id: 7,
+            part: 'Phần 2 · Trắc nghiệm Đúng / Sai',
+            lesson: 'Ý a · Đạt yêu cầu khi đúng từ 2/4 ý',
+            type: 'tf',
+            svg: 'europe_table_chart',
+            showTable: true,
+            question: 'Ý a) Năm 2020, tỉ lệ dân thành thị của châu Âu là khoảng 75%.',
+            correctAnswer: true,
+            hint: 'Gợi ý: Em hãy nhìn dòng "Tỉ lệ dân thành thị" ở cột "Năm 2020" trong bảng số liệu nhé.',
+            successNote: 'Đúng rồi! Năm 2020, tỉ lệ dân thành thị của châu Âu đạt khoảng 75%.'
+          },
+          {
+            id: 8,
+            part: 'Phần 2 · Trắc nghiệm Đúng / Sai',
+            lesson: 'Ý b · Đạt yêu cầu khi đúng từ 2/4 ý',
+            type: 'tf',
+            svg: 'europe_table_chart',
+            showTable: true,
+            question: 'Ý b) Tỉ lệ người từ 65 tuổi trở lên ở châu Âu có xu hướng tăng lên.',
+            correctAnswer: true,
+            hint: 'Gợi ý: So sánh số liệu nhóm 65 tuổi trở lên từ năm 2000 (15%) đến năm 2020 (19%).',
+            successNote: 'Chính xác! Tỉ lệ người từ 65 tuổi trở lên đã tăng từ 15% lên 19%.'
+          },
+          {
+            id: 9,
+            part: 'Phần 2 · Trắc nghiệm Đúng / Sai',
+            lesson: 'Ý c · Đạt yêu cầu khi đúng từ 2/4 ý',
+            type: 'tf',
+            svg: 'europe_table_chart',
+            showTable: true,
+            question: 'Ý c) Năm 2020, đa số dân cư châu Âu sống ở nông thôn.',
+            correctAnswer: false,
+            hint: 'Gợi ý: Tỉ lệ dân thành thị năm 2020 là 75%, nên phần lớn dân cư sống ở thành thị hay nông thôn?',
+            successNote: 'Chuẩn xác! Phát biểu này SAI vì 75% dân số sống ở thành thị.'
+          },
+          {
+            id: 10,
+            part: 'Phần 2 · Trắc nghiệm Đúng / Sai',
+            lesson: 'Ý d · Đạt yêu cầu khi đúng từ 2/4 ý',
+            type: 'tf',
+            svg: 'europe_table_chart',
+            showTable: true,
+            question: 'Ý d) Châu Âu đang có cơ cấu dân số rất trẻ vì tỉ lệ người cao tuổi giảm mạnh.',
+            correctAnswer: false,
+            hint: 'Gợi ý: Nhìn bảng số liệu: Người từ 65 tuổi trở lên tăng từ 15% lên 19% (dân số đang già đi).',
+            successNote: 'Đúng rồi! Phát biểu này SAI vì dân số châu Âu đang già đi.'
+          },
+
+          // PHẦN 3: TRẢ LỜI NGẮN - TÍNH TOÁN CÓ GỢI Ý CÔNG THỨC (2 CÂU)
+          {
+            id: 11,
+            part: 'Phần 3 · Tính toán đơn giản',
+            lesson: 'Bài 6 · Đạt yêu cầu khi đúng từ 1/2 câu',
+            type: 'calc',
+            svg: 'calc_density',
+            question:
+              'Cho biết một quốc gia có số dân là 100 triệu người và diện tích là 2 triệu km². Hỏi mật độ dân số là bao nhiêu người/km²?',
+            formulaHint: 'Mật độ dân số = Số dân : Diện tích = 100 : 2 = ?',
+            unitLabel: 'người/km²',
+            acceptedAnswers: ['50'],
+            quickChoices: ['25', '50', '100', '200'],
+            hint: 'Gợi ý: Em lấy 100 chia cho 2 nhé (100 : 2 = 50). Em có thể bấm vào thẻ số 50 bên dưới!',
+            successNote: 'Tuyệt vời! 100 : 2 = 50 người/km².'
+          },
+          {
+            id: 12,
+            part: 'Phần 3 · Tính toán đơn giản',
+            lesson: 'Bài 6 · Đạt yêu cầu khi đúng từ 1/2 câu',
+            type: 'calc',
+            svg: 'calc_growth',
+            question:
+              'Năm 2000 số dân là 3,7 tỉ người, năm 2020 số dân là 4,6 tỉ người. Hỏi số dân tăng thêm bao nhiêu tỉ người?',
+            formulaHint: 'Lấy số năm sau trừ số năm trước: 4,6 - 3,7 = ?',
+            unitLabel: 'tỉ người',
+            acceptedAnswers: ['0,9', '0.9'],
+            quickChoices: ['0,5', '0,9', '1,2', '1,9'],
+            hint: 'Gợi ý: Em lấy 4,6 trừ đi 3,7 nhé (4,6 - 3,7 = 0,9). Bấm thẻ số 0,9 bên dưới để điền nhanh!',
+            successNote: 'Chính xác! 4,6 - 3,7 = 0,9 tỉ người.'
+          },
+
+          // PHẦN 4: GHÉP CẶP KIẾN THỨC (CHUYỂN THỂ TỰ LUẬN THÀNH NỐI THẺ 2 CỘT)
+          {
+            id: 13,
+            part: 'Phần 4 · Ghép cặp kiến thức',
+            lesson: 'Bài 4, Bài 5, Bài 8 · Nối thẻ 2 cột',
+            type: 'matching',
+            svg: 'matching_pairs',
+            question:
+              'Em hãy bấm chọn 1 thẻ ở Cột Trái rồi bấm nối với thẻ đúng ở Cột Phải để hoàn thành 4 cặp kiến thức:',
+            leftItems: [
+              { id: 'eu', text: 'Liên minh châu Âu (EU)' },
+              { id: 'asia_nature', text: 'Thiên nhiên châu Á đa dạng' },
+              { id: 'japan', text: 'Nhật Bản (Bài 8)' },
+              { id: 'china', text: 'Trung Quốc (Bài 8)' }
+            ],
+            rightItems: [
+              {
+                id: 'r_japan',
+                matchTo: 'japan',
+                label: 'A',
+                text: 'Nền kinh tế phát triển hàng đầu châu Á và thế giới, công nghiệp công nghệ cao.'
+              },
+              {
+                id: 'r_eu',
+                matchTo: 'eu',
+                label: 'B',
+                text: 'Một trong bốn trung tâm kinh tế lớn trên thế giới.'
+              },
+              {
+                id: 'r_china',
+                matchTo: 'china',
+                label: 'C',
+                text: 'Nền kinh tế mới nổi phát triển nhanh, quy mô GDP đứng thứ hai thế giới.'
+              },
+              {
+                id: 'r_asia',
+                matchTo: 'asia_nature',
+                label: 'D',
+                text: 'Tạo thuận lợi phát triển kinh tế nhưng cần bảo vệ môi trường, phòng chống thiên tai.'
+              }
+            ],
+            successNote: 'Xuất sắc! Em đã ghép đúng cả 4 cặp kiến thức cốt lõi!'
+          }
+        ];
+
+        // ============================================================
+        // 5. TRẠNG THÁI ỨNG DỤNG
+        // ============================================================
+        const state = {
+          screen: 'welcome', // 'welcome' | 'quiz' | 'summary'
+          currentIndex: 0,
+          completedIds: {}, // { [questionId]: true }
+          selectedMcqIndex: null,
+          selectedTfValue: null,
+          calcInputValue: '',
+          feedback: null, // { type: 'success' | 'retry', message: string }
+          matching: {
+            selectedLeftId: null,
+            matchedPairs: {}, // { [leftId]: { rightId, pairNumber } }
+            pairOrder: []
+          }
+        };
+
+        const rootEl = document.getElementById('app-root');
+
+        // ============================================================
+        // 6. CÁC HÀM TRỢ GIÚP NỘI DUNG & CHUYỂN ĐỔI MÀN HÌNH
+        // ============================================================
+        function getCompletedCount() {
+          return Object.keys(state.completedIds).length;
+        }
+
+        function buildSpeechTextForCurrentScreen() {
+          if (state.screen === 'welcome') {
+            return (
+              'Chào mừng em đến với bài ôn tập kiểm tra cuối kì 1 môn Địa lí lớp 7, ' +
+              'Trường Trung học cơ sở Hồ Nghinh. Bài ôn tập gồm 13 câu nhẹ nhàng, không giới hạn thời gian. ' +
+              'Em hãy bấm nút Bắt đầu ôn tập để làm bài nhé.'
+            );
+          }
+
+          if (state.screen === 'summary') {
+            return (
+              'Chúc mừng em đã hoàn thành bài ôn tập Địa lí 7! ' +
+              'Em đã hoàn thành xuất sắc ' +
+              getCompletedCount() +
+              ' trên 13 câu và nhận được ' +
+              getCompletedCount() +
+              ' ngôi sao khen ngợi.'
+            );
+          }
+
+          const q = QUESTIONS[state.currentIndex];
+          let text = q.part + '. Câu ' + (state.currentIndex + 1) + ' trên ' + QUESTIONS.length + '. ' + q.question + ' ';
+
+          if (q.type === 'mcq') {
+            q.options.forEach(function (opt, i) {
+              text += 'Phương án ' + (i + 1) + ': ' + opt + '. ';
+            });
+          } else if (q.type === 'tf') {
+            text += 'Bảng số liệu châu Âu: Năm 2000 tỉ lệ dân thành thị 71 phần trăm, năm 2020 là 75 phần trăm. ';
+            text += 'Tỉ lệ người từ 65 tuổi trở lên tăng từ 15 phần trăm lên 19 phần trăm. ';
+            text += 'Bấm phím 1 chọn Đúng, hoặc phím 2 chọn Sai.';
+          } else if (q.type === 'calc') {
+            text += q.formulaHint + ' ';
+            text += 'Các số gợi ý là: ' + q.quickChoices.join(', ') + '.';
+          } else if (q.type === 'matching') {
+            text += 'Cột trái gồm: ';
+            q.leftItems.forEach(function (item, idx) {
+              text += 'Số ' + (idx + 1) + ': ' + item.text + '. ';
+            });
+            text += 'Cột phải gồm: ';
+            q.rightItems.forEach(function (item) {
+              text += 'Thẻ ' + item.label + ': ' + item.text + '. ';
+            });
+          }
+          return text;
+        }
+
+        function resetPerQuestionState() {
+          state.selectedMcqIndex = null;
+          state.selectedTfValue = null;
+          state.calcInputValue = '';
+          state.feedback = null;
+          state.matching = {
+            selectedLeftId: null,
+            matchedPairs: {},
+            pairOrder: []
+          };
+        }
+
+        function startReview(startAtIndex) {
+          ensureAudioContext();
+          stopSpeech();
+          state.screen = 'quiz';
+          state.currentIndex = typeof startAtIndex === 'number' ? startAtIndex : 0;
+          resetPerQuestionState();
+          render();
+        }
+
+        function restartAll() {
+          ensureAudioContext();
+          stopSpeech();
+          state.screen = 'quiz';
+          state.currentIndex = 0;
+          state.completedIds = {};
+          resetPerQuestionState();
+          render();
+        }
+
+        function goToQuestion(index) {
+          ensureAudioContext();
+          stopSpeech();
+          if (index < 0) return;
+          if (index >= QUESTIONS.length) {
+            state.screen = 'summary';
+            playCelebrationFanfare();
+            render();
+            return;
+          }
+          state.currentIndex = index;
+          resetPerQuestionState();
+          // Nếu câu này đã làm trước đó, giữ trạng thái hiển thị tích cực nhẹ nhàng
+          if (state.completedIds[QUESTIONS[index].id]) {
+            const q = QUESTIONS[index];
+            if (q.type === 'mcq') {
+              state.selectedMcqIndex = q.correctIndex;
+              state.feedback = { type: 'success', message: q.successNote };
+            } else if (q.type === 'tf') {
+              state.selectedTfValue = q.correctAnswer;
+              state.feedback = { type: 'success', message: q.successNote };
+            } else if (q.type === 'calc') {
+              state.calcInputValue = q.acceptedAnswers[0];
+              state.feedback = { type: 'success', message: q.successNote };
+            } else if (q.type === 'matching') {
+              q.leftItems.forEach(function (left, i) {
+                const right = q.rightItems.find(function (r) {
+                  return r.matchTo === left.id;
+                });
+                state.matching.matchedPairs[left.id] = {
+                  rightId: right.id,
+                  pairNumber: i + 1
+                };
+              });
+              state.feedback = { type: 'success', message: q.successNote };
+            }
+          }
+          render();
+        }
+
+        // ============================================================
+        // 7. XỬ LÝ TƯƠNG TÁC CÁC DẠNG CÂU HỎI
+        // ============================================================
+        function handleMcqChoice(optionIdx) {
+          ensureAudioContext();
+          const q = QUESTIONS[state.currentIndex];
+          state.selectedMcqIndex = optionIdx;
+          if (optionIdx === q.correctIndex) {
+            state.completedIds[q.id] = true;
+            state.feedback = {
+              type: 'success',
+              message: q.successNote
+            };
+            playSuccessChime();
+          } else {
+            state.feedback = {
+              type: 'retry',
+              message: q.hint
+            };
+            playRetryTone();
+          }
+          render();
+        }
+
+        function handleTfChoice(boolVal) {
+          ensureAudioContext();
+          const q = QUESTIONS[state.currentIndex];
+          state.selectedTfValue = boolVal;
+          if (boolVal === q.correctAnswer) {
+            state.completedIds[q.id] = true;
+            state.feedback = {
+              type: 'success',
+              message: q.successNote
+            };
+            playSuccessChime();
+          } else {
+            state.feedback = {
+              type: 'retry',
+              message: q.hint
+            };
+            playRetryTone();
+          }
+          render();
+        }
+
+        function normalizeCalcAnswer(val) {
+          return String(val || '')
+            .trim()
+            .replace(/\s+/g, '')
+            .replace(',', '.');
+        }
+
+        function checkCalcAnswer(overrideVal) {
+          ensureAudioContext();
+          const q = QUESTIONS[state.currentIndex];
+          if (typeof overrideVal === 'string') {
+            state.calcInputValue = overrideVal;
+          }
+          const raw = state.calcInputValue;
+          if (!raw || !raw.trim()) {
+            state.feedback = {
+              type: 'retry',
+              message: 'Em hãy nhập số hoặc bấm vào một thẻ số gợi ý bên dưới nhé!'
+            };
+            playRetryTone();
+            render();
+            return;
+          }
+
+          const normalizedUser = normalizeCalcAnswer(raw);
+          const isMatch = q.acceptedAnswers.some(function (ans) {
+            return normalizeCalcAnswer(ans) === normalizedUser;
+          });
+
+          if (isMatch) {
+            state.completedIds[q.id] = true;
+            state.feedback = {
+              type: 'success',
+              message: q.successNote
+            };
+            playSuccessChime();
+          } else {
+            state.feedback = {
+              type: 'retry',
+              message: q.hint
+            };
+            playRetryTone();
+          }
+          render();
+        }
+
+        function handleSelectLeft(leftId) {
+          ensureAudioContext();
+          if (state.matching.matchedPairs[leftId]) return;
+          state.matching.selectedLeftId =
+            state.matching.selectedLeftId === leftId ? null : leftId;
+          state.feedback = null;
+          render();
+        }
+
+        function handleSelectRight(rightId) {
+          ensureAudioContext();
+          const q = QUESTIONS[state.currentIndex];
+
+          // Kiểm tra thẻ phải đã được nối chưa
+          const alreadyUsed = Object.values(state.matching.matchedPairs).some(function (pair) {
+            return pair.rightId === rightId;
+          });
+          if (alreadyUsed) return;
+
+          const leftId = state.matching.selectedLeftId;
+          if (!leftId) {
+            state.feedback = {
+              type: 'retry',
+              message: 'Em hãy bấm chọn 1 thẻ ở Cột Trái trước, rồi mới bấm thẻ bên Cột Phải nhé!'
+            };
+            playRetryTone();
+            render();
+            return;
+          }
+
+          const rightObj = q.rightItems.find(function (r) {
+            return r.id === rightId;
+          });
+          const leftObj = q.leftItems.find(function (l) {
+            return l.id === leftId;
+          });
+
+          if (rightObj && rightObj.matchTo === leftId) {
+            const pairNumber = Object.keys(state.matching.matchedPairs).length + 1;
+            state.matching.matchedPairs[leftId] = {
+              rightId: rightId,
+              pairNumber: pairNumber
+            };
+            state.matching.selectedLeftId = null;
+
+            const totalMatched = Object.keys(state.matching.matchedPairs).length;
+            if (totalMatched === q.leftItems.length) {
+              state.completedIds[q.id] = true;
+              state.feedback = {
+                type: 'success',
+                message: q.successNote
+              };
+              playSuccessChime();
+            } else {
+              state.feedback = {
+                type: 'success',
+                message:
+                  'Đúng cặp số ' +
+                  pairNumber +
+                  ' rồi (' +
+                  leftObj.text +
+                  ')! Em nối tiếp các thẻ còn lại nhé.'
+              };
+              playSuccessChime();
+            }
+          } else {
+            state.matching.selectedLeftId = null;
+            state.feedback = {
+              type: 'retry',
+              message:
+                'Thẻ "' +
+                leftObj.text +
+                '" chưa khớp với thẻ này. Em đọc lại từ khóa rồi chọn lại nhé!'
+            };
+            playRetryTone();
+          }
+          render();
+        }
+
+        // ============================================================
+        // 8. RENDER GIAO DIỆN (WELCOME / QUIZ / SUMMARY)
+        // ============================================================
+        function renderStarsBar(completedCount, total) {
+          let starsHtml = '';
+          for (let i = 0; i < total; i++) {
+            const earned = i < completedCount;
+            starsHtml += `
+              <svg width="24" height="24" viewBox="0 0 24 24" aria-hidden="true" class="shrink-0">
+                <path d="M12 2.5L14.9 8.4L21.4 9.3L16.7 13.9L17.8 20.4L12 17.3L6.2 20.4L7.3 13.9L2.6 9.3L9.1 8.4L12 2.5Z"
+                      fill="${earned ? 'var(--star-active)' : 'transparent'}"
+                      stroke="${earned ? 'var(--star-active)' : 'var(--star-inactive)'}"
+                      stroke-width="2"
+                      stroke-linejoin="round"/>
+              </svg>
+            `;
+          }
+          return starsHtml;
+        }
+
+        function renderWelcomeScreen() {
+          rootEl.innerHTML = `
+            <section class="surface-card rounded-2xl p-6 sm:p-10 space-y-8">
+              <div class="space-y-3">
+                <p class="text-base sm:text-lg font-semibold" style="color: var(--text-muted);">
+                  Trường THCS Hồ Nghinh · Năm học 2026 - 2027 · Bộ sách Kết nối tri thức với cuộc sống
+                </p>
+                <h1 class="font-display text-3xl sm:text-4xl font-extrabold leading-tight">
+                  Ôn tập kiểm tra cuối kì I · Địa lí lớp 7
+                </h1>
+                <p class="text-lg sm:text-xl leading-relaxed" style="color: var(--text-secondary);">
+                  Bài ôn tập được thiết kế dành riêng cho em: chữ to rõ ràng, không tính giờ gây căng thẳng,
+                  có giọng đọc tiếng Việt và gợi ý từng bước khi cần.
+                </p>
+              </div>
+
+              <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+                <button type="button" data-jump="0" class="udl-option-btn rounded-xl p-5 text-left cursor-pointer flex flex-col gap-1">
+                  <span class="font-bold text-lg" style="color: var(--accent-primary);">Phần 1 · Câu 1 đến Câu 6</span>
+                  <span class="font-bold text-xl">Trắc nghiệm chọn đáp án đúng</span>
+                  <span class="text-base" style="color: var(--text-muted);">6 câu hỏi ngắn về Châu Âu và Châu Á</span>
+                </button>
+
+                <button type="button" data-jump="6" class="udl-option-btn rounded-xl p-5 text-left cursor-pointer flex flex-col gap-1">
+                  <span class="font-bold text-lg" style="color: var(--accent-primary);">Phần 2 · Câu 7 đến Câu 10</span>
+                  <span class="font-bold text-xl">Trắc nghiệm Đúng / Sai</span>
+                  <span class="text-base" style="color: var(--text-muted);">Đọc bảng số liệu đơn giản (đúng 2 ý là đạt)</span>
+                </button>
+
+                <button type="button" data-jump="10" class="udl-option-btn rounded-xl p-5 text-left cursor-pointer flex flex-col gap-1">
+                  <span class="font-bold text-lg" style="color: var(--accent-primary);">Phần 3 · Câu 11 và Câu 12</span>
+                  <span class="font-bold text-xl">Tính toán có gợi ý công thức</span>
+                  <span class="text-base" style="color: var(--text-muted);">Có thẻ số bấm nhanh (đúng 1 câu là đạt)</span>
+                </button>
+
+                <button type="button" data-jump="12" class="udl-option-btn rounded-xl p-5 text-left cursor-pointer flex flex-col gap-1">
+                  <span class="font-bold text-lg" style="color: var(--accent-primary);">Phần 4 · Câu 13</span>
+                  <span class="font-bold text-xl">Trò chơi ghép cặp kiến thức</span>
+                  <span class="text-base" style="color: var(--text-muted);">Nối 4 cặp thẻ về EU, Châu Á, Nhật Bản, Trung Quốc</span>
+                </button>
+              </div>
+
+              <div class="pt-2 flex flex-col sm:flex-row items-stretch sm:items-center gap-4">
+                <button
+                  id="btn-start-review"
+                  type="button"
+                  class="udl-btn udl-primary-btn rounded-xl px-8 py-4 font-extrabold cursor-pointer flex items-center justify-center gap-3"
+                >
+                  <span>Bắt đầu ôn tập ngay</span>
+                  <span aria-hidden="true">→</span>
+                </button>
+
+                <p class="text-base" style="color: var(--text-muted);">
+                  Mẹo: Em có thể dùng phím <strong>1, 2, 3, 4</strong> và <strong>Enter</strong> trên bàn phím, hoặc bấm <strong>🔊 Đọc câu hỏi</strong> ở trên.
+                </p>
+              </div>
+            </section>
+          `;
+
+          document.getElementById('btn-start-review').addEventListener('click', function () {
+            startReview(0);
+          });
+
+          rootEl.querySelectorAll('[data-jump]').forEach(function (btn) {
+            btn.addEventListener('click', function () {
+              const idx = parseInt(btn.getAttribute('data-jump'), 10);
+              startReview(idx);
+            });
+          });
+        }
+
+        function renderFeedbackBanner() {
+          if (!state.feedback) return '';
+          const isSuccess = state.feedback.type === 'success';
+          return `
+            <div
+              role="status"
+              aria-live="polite"
+              class="${isSuccess ? 'feedback-box-success' : 'feedback-box-retry'} rounded-xl p-5 flex items-start gap-4"
+            >
+              <span class="text-3xl leading-none shrink-0" aria-hidden="true">
+                ${isSuccess ? '✓' : '💡'}
+              </span>
+              <div class="space-y-1">
+                <p class="font-extrabold text-xl" style="color: ${isSuccess ? 'var(--accent-success)' : 'var(--accent-retry)'};">
+                  ${isSuccess ? '✓ Đúng rồi! Em giỏi lắm!' : '💡 Thử lại nhé! (Không bị trừ điểm)'}
+                </p>
+                <p class="text-lg font-medium" style="color: var(--text-primary);">
+                  ${state.feedback.message}
+                </p>
+              </div>
+            </div>
+          `;
+        }
+
+        function renderDataTableBlock() {
+          return `
+            <div class="rounded-xl p-4 sm:p-5 space-y-3" style="background-color: var(--bg-subtle); border: 2px solid var(--border-subtle);">
+              <p class="font-bold text-lg sm:text-xl">
+                Bảng số liệu: Một số chỉ số dân cư châu Âu
+              </p>
+              <div class="overflow-x-auto">
+                <table class="data-table tabular-nums text-lg">
+                  <thead>
+                    <tr>
+                      <th scope="col">Chỉ số</th>
+                      <th scope="col">Năm 2000</th>
+                      <th scope="col">Năm 2020</th>
+                    </tr>
+                  </thead>
+                  <tbody>
+                    <tr style="background-color: var(--bg-surface);">
+                      <td class="font-semibold">Tỉ lệ dân thành thị</td>
+                      <td>71%</td>
+                      <td class="font-extrabold">75%</td>
+                    </tr>
+                    <tr style="background-color: var(--bg-surface);">
+                      <td class="font-semibold">Nhóm tuổi từ 65 tuổi trở lên</td>
+                      <td>15%</td>
+                      <td class="font-extrabold">19%</td>
+                    </tr>
+                  </tbody>
+                </table>
+              </div>
+            </div>
+          `;
+        }
+
+        function renderQuizScreen() {
+          const q = QUESTIONS[state.currentIndex];
+          const total = QUESTIONS.length;
+          const completedCount = getCompletedCount();
+          const progressPercent = Math.round(((state.currentIndex + 1) / total) * 100);
+          const isCurrentDone = Boolean(state.completedIds[q.id]);
+
+          let bodyHtml = '';
+
+          // Minh họa SVG + Bảng số liệu (nếu là Phần 2)
+          if (q.showTable) {
+            bodyHtml += `
+              <div class="grid grid-cols-1 lg:grid-cols-2 gap-4 items-center">
+                ${renderDataTableBlock()}
+                <div>${getIllustrationSVG(q.svg)}</div>
+              </div>
+            `;
+          } else if (q.svg) {
+            bodyHtml += `<div class="py-1">${getIllustrationSVG(q.svg)}</div>`;
+          }
+
+          // Nội dung câu hỏi chính
+          bodyHtml += `
+            <div class="space-y-2 pt-1">
+              <p class="text-base sm:text-lg font-semibold" style="color: var(--text-muted);">
+                ${q.part} · ${q.lesson}
+              </p>
+              <h1 class="question-heading">
+                Câu ${state.currentIndex + 1}: ${q.question}
+              </h1>
+            </div>
+          `;
+
+          // Render theo từng dạng câu hỏi
+          if (q.type === 'mcq') {
+            bodyHtml += `<div class="grid grid-cols-1 gap-4 pt-2">`;
+            q.options.forEach(function (opt, idx) {
+              let btnClass = 'udl-option-btn';
+              let statusIcon = '';
+              if (state.selectedMcqIndex === idx) {
+                if (idx === q.correctIndex) {
+                  btnClass = 'udl-option-correct';
+                  statusIcon = '<span class="ml-auto font-extrabold text-2xl" aria-hidden="true">✓</span>';
+                } else {
+                  btnClass = 'udl-option-wrong';
+                  statusIcon = '<span class="ml-auto font-extrabold text-2xl" aria-hidden="true">💡</span>';
+                }
+              }
+              bodyHtml += `
+                <button
+                  type="button"
+                  data-mcq-idx="${idx}"
+                  class="udl-btn ${btnClass} rounded-xl px-5 py-4 text-left font-bold flex items-center gap-4 cursor-pointer"
+                >
+                  <span class="key-badge" aria-hidden="true">${idx + 1}</span>
+                  <span>${opt}</span>
+                  ${statusIcon}
+                </button>
+              `;
+            });
+            bodyHtml += `</div>`;
+          } else if (q.type === 'tf') {
+            const trueClass =
+              state.selectedTfValue === true
+                ? q.correctAnswer === true
+                  ? 'udl-option-correct'
+                  : 'udl-option-wrong'
+                : 'udl-option-btn';
+            const falseClass =
+              state.selectedTfValue === false
+                ? q.correctAnswer === false
+                  ? 'udl-option-correct'
+                  : 'udl-option-wrong'
+                : 'udl-option-btn';
+
+            bodyHtml += `
+              <div class="grid grid-cols-1 sm:grid-cols-2 gap-4 pt-2">
+                <button
+                  type="button"
+                  data-tf="true"
+                  class="udl-btn ${trueClass} rounded-xl px-6 py-5 font-extrabold flex items-center justify-center gap-4 cursor-pointer"
+                >
+                  <span class="key-badge" aria-hidden="true">1</span>
+                  <span>✓ ĐÚNG</span>
+                </button>
+                <button
+                  type="button"
+                  data-tf="false"
+                  class="udl-btn ${falseClass} rounded-xl px-6 py-5 font-extrabold flex items-center justify-center gap-4 cursor-pointer"
+                >
+                  <span class="key-badge" aria-hidden="true">2</span>
+                  <span>✕ SAI</span>
+                </button>
+              </div>
+            `;
+          } else if (q.type === 'calc') {
+            bodyHtml += `
+              <div class="hint-box rounded-xl p-4 sm:p-5 space-y-1">
+                <p class="font-bold text-lg" style="color: var(--accent-retry);">
+                  💡 Khung gợi ý công thức:
+                </p>
+                <p class="font-bold text-xl tabular-nums" style="color: var(--text-primary);">
+                  ${q.formulaHint}
+                </p>
+              </div>
+
+              <div class="space-y-4 pt-1">
+                <div class="flex flex-col sm:flex-row items-stretch sm:items-center gap-3">
+                  <label for="calc-input" class="sr-only">Nhập kết quả tính toán</label>
+                  <input
+                    id="calc-input"
+                    type="text"
+                    inputmode="decimal"
+                    value="${state.calcInputValue.replace(/"/g, '&quot;')}"
+                    placeholder="Nhập số kết quả..."
+                    class="udl-btn flex-1 rounded-xl px-5 py-3 font-extrabold tabular-nums"
+                    style="background-color: var(--bg-surface); color: var(--text-primary); border: 2px solid var(--border-strong);"
+                  />
+                  <span class="font-bold text-xl px-2 self-center" style="color: var(--text-secondary);">
+                    ${q.unitLabel}
+                  </span>
+                  <button
+                    id="btn-check-calc"
+                    type="button"
+                    class="udl-btn udl-primary-btn rounded-xl px-6 py-3 font-extrabold cursor-pointer whitespace-nowrap"
+                  >
+                    Kiểm tra (Enter)
+                  </button>
+                </div>
+
+                <div class="space-y-2">
+                  <p class="text-base font-semibold" style="color: var(--text-muted);">
+                    Hoặc bấm chọn thẻ số gợi ý để điền nhanh:
+                  </p>
+                  <div class="grid grid-cols-2 sm:grid-cols-4 gap-3">
+                    ${q.quickChoices
+                      .map(function (choice, i) {
+                        const isSelected =
+                          normalizeCalcAnswer(state.calcInputValue) === normalizeCalcAnswer(choice);
+                        const choiceClass =
+                          isSelected && isCurrentDone
+                            ? 'udl-option-correct'
+                            : isSelected
+                              ? 'udl-option-selected'
+                              : 'udl-option-btn';
+                        return `
+                          <button
+                            type="button"
+                            data-quick-choice="${choice}"
+                            class="udl-btn ${choiceClass} rounded-xl px-4 py-3 font-extrabold tabular-nums flex items-center justify-center gap-3 cursor-pointer"
+                          >
+                            <span class="key-badge" aria-hidden="true">${i + 1}</span>
+                            <span>${choice}</span>
+                          </button>
+                        `;
+                      })
+                      .join('')}
+                  </div>
+                </div>
+              </div>
+            `;
+          } else if (q.type === 'matching') {
+            bodyHtml += `
+              <div class="grid grid-cols-1 md:grid-cols-2 gap-6 pt-2">
+                <!-- Cột Trái -->
+                <div class="space-y-3">
+                  <p class="font-extrabold text-lg" style="color: var(--accent-primary);">
+                    CỘT TRÁI · Chọn thẻ (Phím 1–4)
+                  </p>
+                  ${q.leftItems
+                    .map(function (item, i) {
+                      const matched = state.matching.matchedPairs[item.id];
+                      const isSelected = state.matching.selectedLeftId === item.id;
+                      let cls = 'udl-option-btn';
+                      if (matched) cls = 'udl-option-correct';
+                      else if (isSelected) cls = 'udl-option-selected';
+
+                      return `
+                        <button
+                          type="button"
+                          data-left-id="${item.id}"
+                          ${matched ? 'disabled' : ''}
+                          class="udl-btn ${cls} w-full rounded-xl p-4 text-left font-bold flex items-center gap-3 cursor-pointer"
+                        >
+                          <span class="key-badge" aria-hidden="true">${i + 1}</span>
+                          <span class="flex-1">${item.text}</span>
+                          ${
+                            matched
+                              ? `<span class="font-extrabold text-base whitespace-nowrap" style="color: var(--accent-success);">✓ Cặp ${matched.pairNumber}</span>`
+                              : isSelected
+                                ? `<span class="font-extrabold text-base whitespace-nowrap" style="color: var(--accent-primary);">Đang chọn</span>`
+                                : ''
+                          }
+                        </button>
+                      `;
+                    })
+                    .join('')}
+                </div>
+
+                <!-- Cột Phải -->
+                <div class="space-y-3">
+                  <p class="font-extrabold text-lg" style="color: var(--accent-success);">
+                    CỘT PHẢI · Nối kết quả (Phím A–D)
+                  </p>
+                  ${q.rightItems
+                    .map(function (item) {
+                      let matchedPairNum = null;
+                      Object.keys(state.matching.matchedPairs).forEach(function (lId) {
+                        if (state.matching.matchedPairs[lId].rightId === item.id) {
+                          matchedPairNum = state.matching.matchedPairs[lId].pairNumber;
+                        }
+                      });
+                      const cls = matchedPairNum ? 'udl-option-correct' : 'udl-option-btn';
+
+                      return `
+                        <button
+                          type="button"
+                          data-right-id="${item.id}"
+                          ${matchedPairNum ? 'disabled' : ''}
+                          class="udl-btn ${cls} w-full rounded-xl p-4 text-left font-semibold flex items-center gap-3 cursor-pointer"
+                        >
+                          <span class="key-badge" aria-hidden="true">${item.label}</span>
+                          <span class="flex-1">${item.text}</span>
+                          ${
+                            matchedPairNum
+                              ? `<span class="font-extrabold text-base whitespace-nowrap" style="color: var(--accent-success);">✓ Cặp ${matchedPairNum}</span>`
+                              : ''
+                          }
+                        </button>
+                      `;
+                    })
+                    .join('')}
+                </div>
+              </div>
+            `;
+          }
+
+          // Thanh điều hướng Tiến trình + Ngôi sao + Nút Tiếp theo
+          rootEl.innerHTML = `
+            <div class="space-y-6">
+              <!-- Thanh tiến trình & Ngôi sao khích lệ -->
+              <section class="surface-card rounded-2xl p-4 sm:p-5 space-y-3" aria-label="Tiến trình ôn tập">
+                <div class="flex flex-wrap items-center justify-between gap-3">
+                  <span class="font-extrabold text-xl tabular-nums">
+                    Câu ${state.currentIndex + 1}/${total}
+                  </span>
+                  <span class="font-bold text-lg tabular-nums" style="color: var(--text-secondary);">
+                    ⭐ Đã hoàn thành: ${completedCount}/${total} câu
+                  </span>
+                </div>
+
+                <div class="w-full h-4 rounded-full overflow-hidden" style="background-color: var(--bg-subtle); border: 1px solid var(--border-subtle);">
+                  <div
+                    class="h-full rounded-full transition-all duration-300"
+                    style="width: ${progressPercent}%; background-color: var(--accent-primary);"
+                  ></div>
+                </div>
+
+                <div class="flex flex-wrap items-center gap-1.5 pt-1" aria-label="Các ngôi sao khích lệ">
+                  ${renderStarsBar(completedCount, total)}
+                </div>
+              </section>
+
+              <!-- Thẻ câu hỏi tập trung -->
+              <section class="surface-card rounded-2xl p-6 sm:p-8 space-y-6">
+                ${bodyHtml}
+                ${renderFeedbackBanner()}
+
+                <!-- Điều hướng câu trước / câu tiếp theo -->
+                <div class="pt-4 border-t-2 flex flex-wrap items-center justify-between gap-4" style="border-color: var(--border-subtle);">
+                  <button
+                    id="btn-prev"
+                    type="button"
+                    class="udl-btn udl-option-btn rounded-xl px-6 py-3 font-bold cursor-pointer"
+                  >
+                    ${state.currentIndex === 0 ? '← Trang đầu' : '← Câu trước'}
+                  </button>
+
+                  <div class="flex flex-wrap items-center gap-3 ml-auto">
+                    ${
+                      !isCurrentDone
+                        ? `<button
+                            id="btn-skip"
+                            type="button"
+                            class="udl-btn udl-option-btn rounded-xl px-5 py-3 font-semibold cursor-pointer"
+                          >
+                            Bỏ qua tạm thời →
+                          </button>`
+                        : ''
+                    }
+                    <button
+                      id="btn-next"
+                      type="button"
+                      class="udl-btn ${isCurrentDone ? 'udl-primary-btn' : 'udl-option-btn'} rounded-xl px-7 py-3 font-extrabold cursor-pointer"
+                    >
+                      ${
+                        state.currentIndex === total - 1
+                          ? 'Xem bảng tổng kết →'
+                          : isCurrentDone
+                            ? 'Câu tiếp theo (Enter) →'
+                            : 'Câu tiếp theo →'
+                      }
+                    </button>
+                  </div>
+                </div>
+              </section>
+            </div>
+          `;
+
+          // Gắn sự kiện tương tác
+          if (q.type === 'mcq') {
+            rootEl.querySelectorAll('[data-mcq-idx]').forEach(function (btn) {
+              btn.addEventListener('click', function () {
+                handleMcqChoice(parseInt(btn.getAttribute('data-mcq-idx'), 10));
+              });
+            });
+          } else if (q.type === 'tf') {
+            rootEl.querySelectorAll('[data-tf]').forEach(function (btn) {
+              btn.addEventListener('click', function () {
+                handleTfChoice(btn.getAttribute('data-tf') === 'true');
+              });
+            });
+          } else if (q.type === 'calc') {
+            const inputEl = document.getElementById('calc-input');
+            const checkBtn = document.getElementById('btn-check-calc');
+            inputEl.addEventListener('input', function (e) {
+              state.calcInputValue = e.target.value;
+            });
+            inputEl.addEventListener('keydown', function (e) {
+              if (e.key === 'Enter') {
+                e.preventDefault();
+                checkCalcAnswer();
+              }
+            });
+            checkBtn.addEventListener('click', function () {
+              checkCalcAnswer();
+            });
+            rootEl.querySelectorAll('[data-quick-choice]').forEach(function (btn) {
+              btn.addEventListener('click', function () {
+                checkCalcAnswer(btn.getAttribute('data-quick-choice'));
+              });
+            });
+          } else if (q.type === 'matching') {
+            rootEl.querySelectorAll('[data-left-id]').forEach(function (btn) {
+              btn.addEventListener('click', function () {
+                handleSelectLeft(btn.getAttribute('data-left-id'));
+              });
+            });
+            rootEl.querySelectorAll('[data-right-id]').forEach(function (btn) {
+              btn.addEventListener('click', function () {
+                handleSelectRight(btn.getAttribute('data-right-id'));
+              });
+            });
+          }
+
+          document.getElementById('btn-prev').addEventListener('click', function () {
+            if (state.currentIndex === 0) {
+              stopSpeech();
+              state.screen = 'welcome';
+              render();
+            } else {
+              goToQuestion(state.currentIndex - 1);
+            }
+          });
+
+          const skipBtn = document.getElementById('btn-skip');
+          if (skipBtn) {
+            skipBtn.addEventListener('click', function () {
+              goToQuestion(state.currentIndex + 1);
+            });
+          }
+
+          document.getElementById('btn-next').addEventListener('click', function () {
+            goToQuestion(state.currentIndex + 1);
+          });
+        }
+
+        function renderSummaryScreen() {
+          const total = QUESTIONS.length;
+          const completedCount = getCompletedCount();
+
+          const part1Done = [1, 2, 3, 4, 5, 6].filter(function (id) {
+            return state.completedIds[id];
+          }).length;
+          const part2Done = [7, 8, 9, 10].filter(function (id) {
+            return state.completedIds[id];
+          }).length;
+          const part3Done = [11, 12].filter(function (id) {
+            return state.completedIds[id];
+          }).length;
+          const part4Done = state.completedIds[13] ? 1 : 0;
+
+          rootEl.innerHTML = `
+            <section class="surface-card rounded-2xl p-6 sm:p-10 space-y-8 text-center">
+              <div class="flex justify-center">
+                <svg width="112" height="112" viewBox="0 0 112 112" role="img" aria-label="Huy chương khen ngợi hoàn thành">
+                  <circle cx="56" cy="56" r="50" fill="#fef3c7" stroke="#eab308" stroke-width="5"/>
+                  <path d="M56 22L64.5 41.5L85.5 44L70 58.8L74 79.8L56 69.5L38 79.8L42 58.8L26.5 44L47.5 41.5L56 22Z"
+                        fill="#eab308" stroke="#b45309" stroke-width="2.5" stroke-linejoin="round"/>
+                </svg>
+              </div>
+
+              <div class="space-y-3">
+                <h1 class="font-display text-3xl sm:text-4xl font-extrabold">
+                  Chúc mừng em đã hoàn thành bài ôn tập Địa lí 7!
+                </h1>
+                <p class="text-xl leading-relaxed max-w-2xl mx-auto" style="color: var(--text-secondary);">
+                  Em đã rất chăm chỉ và hoàn thành tốt nội dung ôn tập cuối kì I theo chương trình hòa nhập Trường THCS Hồ Nghinh.
+                </p>
+              </div>
+
+              <div class="rounded-2xl p-6 max-w-2xl mx-auto space-y-4 text-left" style="background-color: var(--bg-subtle); border: 2px solid var(--border-subtle);">
+                <div class="flex flex-wrap items-center justify-between gap-2 pb-3 border-b-2" style="border-color: var(--border-subtle);">
+                  <span class="font-bold text-xl">Số câu hoàn thành:</span>
+                  <span class="font-extrabold text-2xl tabular-nums" style="color: var(--accent-success);">
+                    ${completedCount} / ${total} câu ⭐
+                  </span>
+                </div>
+
+                <ul class="space-y-2 text-lg tabular-nums">
+                  <li class="flex justify-between gap-4">
+                    <span>Phần 1 · Trắc nghiệm chọn đáp án đúng:</span>
+                    <span class="font-bold">${part1Done}/6 câu</span>
+                  </li>
+                  <li class="flex justify-between gap-4">
+                    <span>Phần 2 · Trắc nghiệm Đúng / Sai (đạt từ 2/4 ý):</span>
+                    <span class="font-bold">${part2Done}/4 ý</span>
+                  </li>
+                  <li class="flex justify-between gap-4">
+                    <span>Phần 3 · Tính toán đơn giản (đạt từ 1/2 câu):</span>
+                    <span class="font-bold">${part3Done}/2 câu</span>
+                  </li>
+                  <li class="flex justify-between gap-4">
+                    <span>Phần 4 · Ghép cặp kiến thức (4 cặp thẻ):</span>
+                    <span class="font-bold">${part4Done === 1 ? '4/4 cặp (Hoàn thành)' : 'Chưa xong'}</span>
+                  </li>
+                </ul>
+              </div>
+
+              <div class="flex flex-wrap items-center justify-center gap-4 pt-2">
+                <button
+                  id="btn-restart"
+                  type="button"
+                  class="udl-btn udl-primary-btn rounded-xl px-8 py-4 font-extrabold cursor-pointer"
+                >
+                  ↺ Ôn tập lại từ đầu
+                </button>
+                <button
+                  id="btn-back-home"
+                  type="button"
+                  class="udl-btn udl-option-btn rounded-xl px-7 py-4 font-bold cursor-pointer"
+                >
+                  Về màn hình chính
+                </button>
+              </div>
+            </section>
+          `;
+
+          document.getElementById('btn-restart').addEventListener('click', restartAll);
+          document.getElementById('btn-back-home').addEventListener('click', function () {
+            stopSpeech();
+            state.screen = 'welcome';
+            render();
+          });
+        }
+
+        function render() {
+          if (state.screen === 'welcome') {
+            renderWelcomeScreen();
+          } else if (state.screen === 'quiz') {
+            renderQuizScreen();
+          } else {
+            renderSummaryScreen();
+          }
+        }
+
+        // ============================================================
+        // 9. THANH CÔNG CỤ TRỢ NĂNG & BÀN PHÍM (1, 2, 3, 4, Enter, R)
+        // ============================================================
+        document.getElementById('btn-speak').addEventListener('click', function () {
+          speakText(buildSpeechTextForCurrentScreen());
+        });
+
+        document.getElementById('btn-font-size').addEventListener('click', function (e) {
+          ensureAudioContext();
+          const active = document.documentElement.classList.toggle('ultra-large');
+          e.currentTarget.setAttribute('aria-pressed', active ? 'true' : 'false');
+        });
+
+        document.getElementById('btn-contrast').addEventListener('click', function (e) {
+          ensureAudioContext();
+          const active = document.documentElement.classList.toggle('high-contrast');
+          e.currentTarget.setAttribute('aria-pressed', active ? 'true' : 'false');
+        });
+
+        document.getElementById('btn-sound').addEventListener('click', function (e) {
+          ensureAudioContext();
+          soundEnabled = !soundEnabled;
+          e.currentTarget.setAttribute('aria-pressed', soundEnabled ? 'true' : 'false');
+          e.currentTarget.textContent = soundEnabled ? 'Âm thanh: Bật' : 'Âm thanh: Tắt';
+          if (soundEnabled) {
+            playSuccessChime();
+          }
+        });
+
+        document.addEventListener('keydown', function (e) {
+          const activeTag = document.activeElement ? document.activeElement.tagName : '';
+          const isTypingInInput = activeTag === 'INPUT' || activeTag === 'TEXTAREA';
+
+          if (!isTypingInInput && (e.key === 'r' || e.key === 'R')) {
+            e.preventDefault();
+            speakText(buildSpeechTextForCurrentScreen());
+            return;
+          }
+
+          if (state.screen === 'welcome') {
+            if (e.key === 'Enter') {
+              e.preventDefault();
+              startReview(0);
+            }
+            return;
+          }
+
+          if (state.screen !== 'quiz') return;
+
+          const q = QUESTIONS[state.currentIndex];
+
+          if (e.key === 'Enter') {
+            if (isTypingInInput) return; // input handler đã xử lý
+            if (state.completedIds[q.id]) {
+              e.preventDefault();
+              goToQuestion(state.currentIndex + 1);
+            }
+            return;
+          }
+
+          if (isTypingInInput) return;
+
+          if (q.type === 'mcq') {
+            if (e.key === '1' && q.options[0] !== undefined) handleMcqChoice(0);
+            if (e.key === '2' && q.options[1] !== undefined) handleMcqChoice(1);
+            if (e.key === '3' && q.options[2] !== undefined) handleMcqChoice(2);
+          } else if (q.type === 'tf') {
+            if (e.key === '1') handleTfChoice(true);
+            if (e.key === '2') handleTfChoice(false);
+          } else if (q.type === 'calc') {
+            const numIdx = parseInt(e.key, 10) - 1;
+            if (numIdx >= 0 && numIdx < q.quickChoices.length) {
+              checkCalcAnswer(q.quickChoices[numIdx]);
+            }
+          } else if (q.type === 'matching') {
+            const numIdx = parseInt(e.key, 10) - 1;
+            if (numIdx >= 0 && numIdx < q.leftItems.length) {
+              handleSelectLeft(q.leftItems[numIdx].id);
+            }
+            const upper = e.key.toUpperCase();
+            const letterMap = { A: 0, B: 1, C: 2, D: 3 };
+            if (letterMap[upper] !== undefined && q.rightItems[letterMap[upper]]) {
+              handleSelectRight(q.rightItems[letterMap[upper]].id);
+            }
+          }
+        });
+
+        // Khởi chạy màn hình đầu tiên
+        render();
+      })();
+    </script>
+  </body>
+</html>
